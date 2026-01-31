@@ -1,0 +1,64 @@
+class RecitersReadersModel {
+  List<Reciters>? reciters;
+
+  RecitersReadersModel({this.reciters});
+
+  RecitersReadersModel.fromJson(Map<String, dynamic> json) {
+    if (json['reciters'] != null) {
+      reciters = <Reciters>[];
+      json['reciters'].forEach((v) {
+        reciters!.add(Reciters.fromJson(v));
+      });
+    }
+  }
+}
+
+class Reciters {
+  int? id;
+  String? name;
+  String? letter;
+  String? date;
+  List<Moshaf>? moshaf;
+
+  Reciters({this.id, this.name, this.letter, this.date, this.moshaf});
+
+  Reciters.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    letter = json['letter'];
+    date = json['date'];
+    if (json['moshaf'] != null) {
+      moshaf = <Moshaf>[];
+      json['moshaf'].forEach((v) {
+        moshaf!.add(Moshaf.fromJson(v));
+      });
+    }
+  }
+}
+
+class Moshaf {
+  int? id;
+  String? name;
+  String? server;
+  int? surahTotal;
+  int? moshafType;
+  String? surahList;
+
+  Moshaf({
+    this.id,
+    this.name,
+    this.server,
+    this.surahTotal,
+    this.moshafType,
+    this.surahList,
+  });
+
+  Moshaf.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    server = json['server'];
+    surahTotal = json['surah_total'];
+    moshafType = json['moshaf_type'];
+    surahList = json['surah_list'];
+  }
+}
